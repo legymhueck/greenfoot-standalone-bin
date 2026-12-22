@@ -1,7 +1,7 @@
 # Maintainer: Mic Leh <[EMAIL_ADDRESS]>
 pkgname=greenfoot-standalone-bin
-pkgver=3.9.0
-pkgrel=2
+pkgver=4.0.0
+pkgrel=1
 pkgdesc="Standalone repackaging of Greenfoot IDE with bundled JDK and JavaFX"
 arch=('x86_64')
 url="https://www.greenfoot.org/"
@@ -29,7 +29,7 @@ source=(
   'greenfoot.desktop'
   'greenfoot.xml'
   'greenfoot-module'
-  'Greenfoot-generic-390.jar::https://www.greenfoot.org/download/files/Greenfoot-generic-390.jar'
+  'Greenfoot-generic-4.0.0.jar::https://github.com/k-pet-group/BlueJ-Greenfoot/releases/download/GREENFOOT-RELEASE-4.0.0/Greenfoot-generic-4.0.0.jar'
   'openjdk-21.0.12_linux-x64_bin.tar.gz::https://download.oracle.com/java/21/archive/jdk-21.0.12_linux-x64_bin.tar.gz'
   'openjfx-21.0.12_linux-x64_bin-sdk.zip::https://download2.gluonhq.com/openjfx/21.0.12/openjfx-21.0.12_linux-x64_bin-sdk.zip'
 )
@@ -37,19 +37,19 @@ sha256sums=('57e26cddce5e87a44348e27c50c71470247256536fd60bca727d4d6fff2eeb9c'
             'e7f59d1c908d47773e778c11ceeb90a57dd74fa57f6d0c39fcfda7ce0ec282b8'
             '16d1ae0af2ddefa9d0af8c6c28eda424aa8200a985cf0eeb4d29f612f80ea2c8'
             'd6757cdd64357152585a312f8ba536a4ab66d7f4506ffed4cbc524a58c685015'
-            'd355c03a3284631aac9f10bd37be9a0341240206ae8aa87d7ea36cdffd6d12e6'
+            '5754376d09f8f2c6a30459e003a4010fd910efd5b0243dc639b1e0f65369a644'
             '33cc8a4ba4163b003bbf3516824861ee49e7295e6a2879ec91316c2aead78b80'
             '9d4e3daa5f2ec07a8cacec2f8a8f56d487b99aadf757c18f5f1f1c2fb594740b')
 
 noextract=(
-  'Greenfoot-generic-390.jar'
+  'Greenfoot-generic-4.0.0.jar'
   'openjfx-21.0.12_linux-x64_bin-sdk.zip'
 )
 
 prepare() {
   cd "$srcdir"
 
-  unzip -o "Greenfoot-generic-390.jar" greenfoot-dist.jar
+  unzip -o "Greenfoot-generic-4.0.0.jar" greenfoot-dist.jar
 
   mkdir -p greenfoot-app
   unzip -o greenfoot-dist.jar -d greenfoot-app
