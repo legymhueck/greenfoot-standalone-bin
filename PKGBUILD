@@ -29,6 +29,7 @@ source=(
   'greenfoot.desktop'
   'greenfoot.xml'
   'greenfoot-module'
+  'LICENSE'
   'Greenfoot-generic-4.0.0.jar::https://github.com/k-pet-group/BlueJ-Greenfoot/releases/download/GREENFOOT-RELEASE-4.0.0/Greenfoot-generic-4.0.0.jar'
   'openjdk-21.0.12_linux-x64_bin.tar.gz::https://download.oracle.com/java/21/archive/jdk-21.0.12_linux-x64_bin.tar.gz'
   'openjfx-21.0.12_linux-x64_bin-sdk.zip::https://download2.gluonhq.com/openjfx/21.0.12/openjfx-21.0.12_linux-x64_bin-sdk.zip'
@@ -37,6 +38,7 @@ sha256sums=('57e26cddce5e87a44348e27c50c71470247256536fd60bca727d4d6fff2eeb9c'
             'e7f59d1c908d47773e778c11ceeb90a57dd74fa57f6d0c39fcfda7ce0ec282b8'
             '16d1ae0af2ddefa9d0af8c6c28eda424aa8200a985cf0eeb4d29f612f80ea2c8'
             'd6757cdd64357152585a312f8ba536a4ab66d7f4506ffed4cbc524a58c685015'
+            '9e62dbd31a57fe23174c5a1434c527e16cf1d532754700838f75d5b4b55c2509'
             '5754376d09f8f2c6a30459e003a4010fd910efd5b0243dc639b1e0f65369a644'
             '33cc8a4ba4163b003bbf3516824861ee49e7295e6a2879ec91316c2aead78b80'
             '9d4e3daa5f2ec07a8cacec2f8a8f56d487b99aadf757c18f5f1f1c2fb594740b')
@@ -89,6 +91,10 @@ package() {
 
   # --- Licenses ---
   install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
+
+  # Packaging scripts and launchers
+  install -Dm644 "${srcdir}/LICENSE" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/MIT_LICENSE"
 
   # Greenfoot license
   install -Dm644 "greenfoot-app/lib/doc/LICENSE.txt" \
