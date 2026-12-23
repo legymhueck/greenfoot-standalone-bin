@@ -10,3 +10,10 @@ This is a standalone version that does not take the distro's JDK or JFX packages
 
 - [Greenfoot](https://www.greenfoot.org/door)
 - [Greenfoot download](https://www.greenfoot.org/download)
+
+## License
+
+The packaging scripts and configuration in this repository are licensed under
+the [MIT License](LICENSE). Greenfoot, OpenJDK, and OpenJFX are separate
+software and remain under their respective licenses, reflected in the package
+metadata.
